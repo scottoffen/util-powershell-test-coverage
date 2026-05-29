@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <!-- Format is intentionally left at the default (cobertura).
+               The script searches for coverage.cobertura.xml, so changing
+               this will break report collection. -->
+
+          <!-- ExcludeFromCodeCoverageAttribute is honored by default on recent
+               collectors, but it is listed here as a safety net for consumers
+               on older versions. The others exclude generated code. -->
+          <ExcludeByAttribute>ExcludeFromCodeCoverageAttribute,GeneratedCodeAttribute,CompilerGeneratedAttribute</ExcludeByAttribute>
+
+          <!-- Exclude code that cannot take an attribute, such as EF Core migrations. -->
+          <ExcludeByFile>**/Migrations/*.cs</ExcludeByFile>
+
+          <!-- Skip trivial auto-implemented property getters and setters. -->
+          <SkipAutoProps>true</SkipAutoProps>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>
