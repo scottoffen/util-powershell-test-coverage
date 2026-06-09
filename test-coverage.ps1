@@ -15,6 +15,8 @@
     script safe to run in CI (it will not try to launch a browser on a build
     agent).
 
+    Source and updates: https://github.com/scottoffen/util-powershell-test-coverage
+
 .PARAMETER Solution
     Optional. One or more solution paths to use instead of autodiscovery.
     Leave this empty (the default) to let the script find src/*.sln itself.
@@ -30,6 +32,9 @@
 .EXAMPLE
     ./test-coverage.ps1 -NoOpen
     Same as above but does not open a browser (suitable for CI).
+
+.LINK
+    https://github.com/scottoffen/util-powershell-test-coverage
 #>
 
 param(
