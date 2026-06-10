@@ -6,7 +6,7 @@
 
 .DESCRIPTION
     This script lives at the repository root. It autodiscovers every solution
-    file under src/ (the repo convention is that all .sln files live there),
+    file under src/ (the repo convention is that all .sln and .slnx files live there),
     builds and tests each one, then merges the coverage output from every test
     project into one HTML + text report.
 
@@ -19,7 +19,7 @@
 
 .PARAMETER Solution
     Optional. One or more solution paths to use instead of autodiscovery.
-    Leave this empty (the default) to let the script find src/*.sln itself.
+    Leave this empty (the default) to let the script find src/*.sln and src/*.slnx itself.
 
 .PARAMETER NoOpen
     Suppresses opening the report in a browser when the run finishes.
@@ -27,7 +27,7 @@
 
 .EXAMPLE
     ./test-coverage.ps1
-    Autodiscovers src/*.sln, runs everything, and opens the report locally.
+    Autodiscovers src/*.sln and src/*.slnx, runs everything, and opens the report locally.
 
 .EXAMPLE
     ./test-coverage.ps1 -NoOpen
@@ -38,7 +38,7 @@
 #>
 
 param(
-    # Optional explicit solution list. When empty, the script discovers src/*.sln.
+    # Optional explicit solution list. When empty, the script discovers src/*.sln and src/*.slnx.
     [string[]]$Solution,
 
     # When set, do not open the HTML report at the end.
@@ -69,12 +69,12 @@ Push-Location $PSScriptRoot
 try {
     # --- Discover the solution(s) -------------------------------------------
     # Convention: all solution files live under src/. If the caller passed an
-    # explicit -Solution list, honor it; otherwise find every src/*.sln.
+    # explicit -Solution list, honor it; otherwise find every src/*.sln and src/*.slnx.
     if ($Solution) {
         $solutionFiles = $Solution | ForEach-Object { Get-Item $_ }
     }
     else {
-        $solutionFiles = Get-ChildItem -Path (Join-Path $PSScriptRoot "src") -Filter "*.sln"
+        $solutionFiles = Get-ChildItem -Path (Join-Path $PSScriptRoot "src") -Include "*.sln","*.slnx" -Recurse
     }
 
     if (@($solutionFiles).Count -eq 0) {
